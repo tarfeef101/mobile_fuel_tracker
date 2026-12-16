@@ -19,6 +19,7 @@ class SettingsService extends ChangeNotifier {
   static const String _themeModeKey = 'theme_mode';
   static const String _syncFrequencyKey = 'sync_frequency';
   static const String _historyPeriodKey = 'history_period';
+  static const String _pinnedCurrenciesKey = 'pinned_currencies';
 
   final SharedPreferences _preferences;
   final FlutterSecureStorage _secureStorage;
@@ -71,6 +72,23 @@ class SettingsService extends ChangeNotifier {
   // Set current currency
   Future<void> setCurrency(String currency) async {
     await _preferences.setString(_currencyKey, currency);
+    notifyListeners();
+  }
+
+  // Get pinned currency codes (oldest pin first) for picker ordering
+  List<String> getPinnedCurrencies() {
+    return _preferences.getStringList(_pinnedCurrenciesKey) ?? const [];
+  }
+
+  // Pin/unpin a currency code for picker ordering
+  Future<void> togglePinnedCurrency(String currency) async {
+    final pinned = List<String>.from(getPinnedCurrencies());
+    if (pinned.contains(currency)) {
+      pinned.remove(currency);
+    } else {
+      pinned.add(currency);
+    }
+    await _preferences.setStringList(_pinnedCurrenciesKey, pinned);
     notifyListeners();
   }
 

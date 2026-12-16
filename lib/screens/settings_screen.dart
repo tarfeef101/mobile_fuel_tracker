@@ -589,6 +589,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
       options: options,
       selected: _settingsService.getCurrency(),
       onSelected: _settingsService.setCurrency,
+      pinned: _settingsService.getPinnedCurrencies(),
+      onTogglePinned: _settingsService.togglePinnedCurrency,
     );
   }
 

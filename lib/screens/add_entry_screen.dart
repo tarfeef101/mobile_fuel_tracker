@@ -209,6 +209,8 @@ class _AddEntryScreenState extends State<AddEntryScreen> {
       options: options,
       selected: _currency,
       onSelected: _changeCurrency,
+      pinned: widget.settingsService.getPinnedCurrencies(),
+      onTogglePinned: widget.settingsService.togglePinnedCurrency,
     );
   }
 
