@@ -95,8 +95,8 @@ class _OptionSheetState extends State<_OptionSheet> {
                             IconButton(
                               icon: Icon(
                                 _pinned.contains(option)
-                                    ? Icons.pin
-                                    : Icons.pin_outlined,
+                                    ? Icons.push_pin
+                                    : Icons.push_pin_outlined,
                               ),
                               tooltip: _pinned.contains(option)
                                   ? 'Unpin $option'
